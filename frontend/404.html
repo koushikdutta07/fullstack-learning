@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  background: #0d0618;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Sans JP', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, #1a0533 0%, #0d0618 60%);
+}
+
+.moon {
+  position: fixed;
+  top: 6%;
+  right: 12%;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fffde8, #f5e6a0 40%, #d4b96a);
+  box-shadow: 0 0 60px 20px rgba(245,220,120,0.18), 0 0 120px 40px rgba(200,150,60,0.08);
+  animation: moonGlow 4s ease-in-out infinite;
+}
+
+.moon::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.15), transparent 60%);
+}
+
+@keyframes moonGlow {
+  0%,100%{box-shadow:0 0 60px 20px rgba(245,220,120,0.18),0 0 120px 40px rgba(200,150,60,0.08);}
+  50%{box-shadow:0 0 80px 30px rgba(245,220,120,0.28),0 0 160px 60px rgba(200,150,60,0.12);}
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle var(--d) var(--delay) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,100%{opacity:0.2;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.4);}
+}
+
+.mountain {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 55%;
+  pointer-events: none;
+}
+
+.torii {
+  position: fixed;
+  bottom: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 200px;
+  opacity: 0.18;
+}
+
+.sakura-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 8px;
+  background: #f9a8c9;
+  border-radius: 50% 0 50% 0;
+  animation: fall var(--dur) var(--delay) linear infinite;
+  opacity: 0.7;
+}
+
+.petal::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: rgba(255,255,255,0.3);
+  border-radius: inherit;
+}
+
+@keyframes fall {
+  0%{transform:translateY(-20px) translateX(0) rotate(0deg);opacity:0.8;}
+  100%{transform:translateY(100vh) translateX(var(--drift)) rotate(540deg);opacity:0;}
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.jp-tag {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: #e879a0;
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.8s ease both;
+  text-shadow: 0 0 20px rgba(232,121,160,0.6);
+}
+
+.kanji {
+  font-size: 15px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 8px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+
+.num-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.num {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(100px, 20vw, 200px);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(232,121,160,0.6);
+  position: relative;
+  z-index: 2;
+  animation: numPulse 3s ease-in-out infinite;
+  letter-spacing: 4px;
+}
+
+.num-filled {
+  position: absolute;
+  inset: 0;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(100px, 20vw, 200px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 4px;
+  background: linear-gradient(180deg, #f9a8d4 0%, #e879a0 40%, #9333ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.9;
+}
+
+.num-glow {
+  position: absolute;
+  inset: 0;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(100px, 20vw, 200px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: #e879a0;
+  filter: blur(18px);
+  opacity: 0.35;
+  animation: numPulse 3s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes numPulse {
+  0%,100%{filter:blur(18px);opacity:0.35;}
+  50%{filter:blur(24px);opacity:0.5;}
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 1rem auto 1.5rem;
+  animation: fadeUp 1s 0.3s ease both;
+}
+
+.divider-line {
+  height: 1px;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, rgba(232,121,160,0.5));
+}
+
+.divider-line.right {
+  background: linear-gradient(90deg, rgba(232,121,160,0.5), transparent);
+}
+
+.divider-diamond {
+  width: 6px; height: 6px;
+  background: #e879a0;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px #e879a0;
+}
+
+.headline {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(16px, 3vw, 26px);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+  animation: fadeUp 1s 0.35s ease both;
+  text-shadow: 0 0 30px rgba(232,121,160,0.3);
+}
+
+.sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+  animation: fadeUp 1s 0.4s ease both;
+}
+
+.sub em {
+  color: rgba(232,121,160,0.7);
+  font-style: normal;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 1s 0.5s ease both;
+}
+
+.btn {
+  padding: 0.7rem 2rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #e879a0, #9333ea);
+  color: #fff;
+  padding: 0.75rem 2.2rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(232,121,160,0.4);
+  filter: brightness(1.15);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(232,121,160,0.25);
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.btn-secondary:hover {
+  background: rgba(232,121,160,0.1);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.spirit {
+  position: fixed;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  animation: spiritFloat 4s ease-in-out infinite;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@keyframes spiritFloat {
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(-16px);}
+}
+
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.energy-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(232,121,160,0.15);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  animation: ringExpand 4s ease-out infinite;
+}
+
+@keyframes ringExpand {
+  0%{width:40px;height:40px;opacity:0.6;}
+  100%{width:300px;height:300px;opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="sky"></div>
+<div class="moon"></div>
+<div class="stars" id="stars"></div>
+
+<svg class="mountain" viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 400 L200 160 L350 280 L520 80 L700 220 L880 40 L1060 200 L1220 120 L1440 260 L1440 400 Z" fill="#1a0a2e" opacity="0.9"/>
+  <path d="M0 400 L150 240 L320 340 L500 180 L680 300 L860 140 L1040 280 L1200 200 L1440 320 L1440 400 Z" fill="#120820" opacity="0.8"/>
+  <path d="M880 40 L920 90 L860 85 Z" fill="rgba(245,220,120,0.08)"/>
+</svg>
+
+<svg class="torii" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="30" width="200" height="14" rx="3" fill="#c0392b"/>
+  <rect x="20" y="50" width="180" height="10" rx="2" fill="#c0392b"/>
+  <rect x="25" y="55" width="8" height="145" rx="3" fill="#c0392b"/>
+  <rect x="187" y="55" width="8" height="145" rx="3" fill="#c0392b"/>
+  <rect x="5" y="20" width="210" height="16" rx="4" fill="#e74c3c"/>
+  <path d="M5 20 Q110 -10 215 20" stroke="#e74c3c" fill="none" stroke-width="8" stroke-linecap="round"/>
+</svg>
+
+<div class="sakura-container" id="sakura"></div>
+
+<div class="container">
+  <div style="position:relative;display:inline-block;">
+    <div class="energy-ring" style="animation-delay:0s"></div>
+    <div class="energy-ring" style="animation-delay:1.3s"></div>
+    <div class="energy-ring" style="animation-delay:2.6s"></div>
+  </div>
+
+  <div class="jp-tag">ページが見つかりません</div>
+  <div class="kanji">四 〇 四</div>
+
+  <div class="num-wrap">
+    <div class="num-glow">404</div>
+    <div class="num-filled">404</div>
+    <div class="num">404</div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line right"></div>
+  </div>
+
+  <div class="headline">The Path Has Vanished</div>
+  <div class="sub">
+    This page drifted into the spirit realm.<br>
+    <em>Even shinigami</em> couldn't find it.
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" onclick="window.history.back()">← 戻る &nbsp; Return</a>
+    <a class="btn btn-secondary" onclick="window.location.href='/'">Home 家</a>
+  </div>
+</div>
+
+<svg class="spirit" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="40" cy="45" rx="28" ry="34" fill="rgba(232,121,160,0.15)" stroke="rgba(232,121,160,0.3)" stroke-width="1"/>
+  <ellipse cx="40" cy="42" rx="22" ry="26" fill="rgba(147,51,234,0.1)"/>
+  <circle cx="30" cy="40" r="5" fill="rgba(232,121,160,0.6)"/>
+  <circle cx="50" cy="40" r="5" fill="rgba(232,121,160,0.6)"/>
+  <path d="M10 70 Q20 58 30 68 Q40 78 50 68 Q60 58 70 70" stroke="rgba(232,121,160,0.3)" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <path d="M15 82 Q25 70 35 80 Q45 90 55 80 Q65 70 75 82" stroke="rgba(232,121,160,0.2)" fill="none" stroke-width="2" stroke-linecap="round"/>
+</svg>
+
+<script>
+const starsEl = document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random()*2+1;
+  s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*70}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*5}s`;
+  starsEl.appendChild(s);
+}
+
+const sakuraEl = document.getElementById('sakura');
+for(let i=0;i<28;i++){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  const size = 6+Math.random()*8;
+  const hue = Math.random()>0.5 ? '#f9a8c9' : '#fce7f3';
+  p.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size*0.7}px;background:${hue};--dur:${6+Math.random()*8}s;--delay:${Math.random()*10}s;--drift:${(Math.random()-0.5)*120}px`;
+  sakuraEl.appendChild(p);
+}
+</script>
+</body>
+</html>
