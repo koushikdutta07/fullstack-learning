@@ -34,7 +34,7 @@ body {
   height: 110px;
   border-radius: 50%;
   background: radial-gradient(circle at 38% 38%, #fffde8, #f5e6a0 40%, #d4b96a);
-  box-shadow: 0 0 60px 20px rgba(245,220,120,0.18), 0 0 120px 40px rgba(200,150,60,0.08);
+  box-shadow: 0 0 60px 20px rgba(245, 220, 120, 0.934), 0 0 120px 40px rgba(200,150,60,0.08);
   animation: moonGlow 4s ease-in-out infinite;
 }
 
@@ -43,12 +43,12 @@ body {
   position:absolute;
   inset:0;
   border-radius:50%;
-  background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.15), transparent 60%);
+  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.514), transparent 60%);
 }
 
 @keyframes moonGlow {
-  0%,100%{box-shadow:0 0 60px 20px rgba(245,220,120,0.18),0 0 120px 40px rgba(200,150,60,0.08);}
-  50%{box-shadow:0 0 80px 30px rgba(245,220,120,0.28),0 0 160px 60px rgba(200,150,60,0.12);}
+  0%,100%{box-shadow:0 0 60px 20px rgba(245, 220, 120, 0.678),0 0 120px 40px rgba(200,150,60,0.08);}
+  50%{box-shadow:0 0 80px 30px rgba(245, 220, 120, 0.463),0 0 160px 60px rgba(200,150,60,0.12);}
 }
 
 .stars {
@@ -102,7 +102,7 @@ body {
   background: #f9a8c9;
   border-radius: 50% 0 50% 0;
   animation: fall var(--dur) var(--delay) linear infinite;
-  opacity: 0.7;
+  opacity: 0.9;
 }
 
 .petal::after {
@@ -187,14 +187,14 @@ body {
   letter-spacing: 4px;
   color: #e879a0;
   filter: blur(18px);
-  opacity: 0.35;
+  opacity: 0.5;
   animation: numPulse 3s ease-in-out infinite;
   user-select: none;
 }
 
 @keyframes numPulse {
   0%,100%{filter:blur(18px);opacity:0.35;}
-  50%{filter:blur(24px);opacity:0.5;}
+  50%{filter:blur(24px);opacity:0.8;}
 }
 
 .divider {
